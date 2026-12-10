@@ -1,5 +1,12 @@
 export type Language = 'pt-BR' | 'en-US';
-export const VOICES = [{id:'hpp4J3VqNfWAUOO0d1Us',name:'Bella — suave'}, {id:'OZ0L6eISlOejga3XjDFt',name:'Jessica — acolhedora'}] as const;
+// Vozes masculinas maduras do Otto (vozes padrão do ElevenLabs, multilíngues no eleven_v3: PT-BR e EN).
+// A primeira é a padrão: um valor salvo que não esteja nesta lista cai nela.
+export const VOICES = [
+  {id:'FrS6cKLB1wg4WYgPa9GW',name:'Wyatt — mentor experiente (padrão)'},
+  {id:'gOupLcAkjEnguROwi4oS',name:'Darian — calmo e acolhedor'},
+  {id:'AaOhDHYJ1XLZk74lXhdE',name:'Caleb — guia de confiança'},
+] as const;
+export const VOICE_IDS = VOICES.map(v=>v.id) as [typeof VOICES[number]['id'], ...typeof VOICES[number]['id'][]];
 export function canAccess(role: string, view: string) { return role === 'admin' || (role === 'attendant' && ['conversations','knowledge','pending'].includes(view)); }
 export function brasiliaDay(date: Date) { return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(date); }
 export function conversationMetrics(sessions: {started_at:string}[], questions: {created_at:string;status:string}[], messages:{created_at:string;audio_latency_ms:number|null}[], now=new Date()) {
