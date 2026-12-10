@@ -25,8 +25,9 @@ import { Input } from "@/components/ui/input";
 import { BrandHeader } from "@/modules/flowtalk/Brand";
 import {useKioskSession} from "@/modules/flowtalk/useKioskSession";
 import { recognitionConstructor, type VoiceRecognition } from "@/modules/flowtalk/Speech";
+import { OttoAvatar } from "@/modules/flowtalk/OttoAvatar";
 
-import avatar from "@/assets/receptionist.asset.json";
+const avatar = { url: "/avatar/otto.png" };
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -51,8 +52,6 @@ function Index() {
   const [question,setQuestion]=useState('');
   const {state,setState,result,submit,reset,stop,language,mode,setMode,mouth}=useKioskSession(muted);
   const recognition=useRef<VoiceRecognition|null>(null);
-  const mouthElement=useRef<HTMLSpanElement|null>(null);
-  useEffect(()=>{mouthElement.current?.style.setProperty('--mouth-open',String(mouth));},[mouth]);
   useEffect(()=>()=>recognition.current?.abort(),[]);
   const en=language==='en-US';
   const t=(pt:string,english:string)=>en?english:pt;
@@ -168,11 +167,7 @@ function Index() {
           </div>
           <div className="avatar-column">
             <div className={`avatar-stage ${state}`}>
-              <img
-                src={avatar.url}
-                alt="FlowTalk, recepcionista virtual vestindo a camisa magenta da T-Systems"
-              />
-              <span ref={mouthElement} className="avatar-mouth" /><span className="avatar-blink"/>
+              <OttoAvatar className="otto-avatar" mouth={mouth} speaking={state === "speaking"} />
             </div>
             <div className="avatar-caption" aria-live="polite">
               <AudioLines size={15} />
@@ -203,7 +198,7 @@ function Index() {
                 <>
                   <div className="chat-speaker">{t('VOCÊ','YOU')}</div>
                   <div className="chat-question">{result.question}</div>
-                  <div className="chat-speaker">FLOWTALK</div>
+                  <div className="chat-speaker">OTTO</div>
                   <p>{result.answer || t('Um atendente responderá em instantes.','A receptionist will respond shortly.')}</p>
                   {result.answered && (
                     <span className="mt-3 flex items-center gap-1 text-[10px] text-success">
@@ -241,7 +236,7 @@ function Index() {
               ? t(t(t(t(t(t(t(t(t(t("Estou ouvindo…","I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…")
               : state === "thinking"
                 ? t(t(t(t(t(t(t(t(t(t("Um instante…","One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…")
-                : t(t(t(t(t(t(t(t(t(t("Toque para falar","Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak"),"Tap to speak")}
+                : t("Toque para falar","Tap to speak")}
           </Button>
           <div className="mic-caption">
             {state === "listening"
@@ -316,7 +311,7 @@ function Index() {
           <strong className="font-medium text-foreground">Powered by T-Systems.</strong>
         </span>
         <span>
-          {en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'{en?'English (US)':'Português (BR)'}'}'}'}'}'}'}'}'}'}
+          {en?'English (US)':'Português (BR)'}
           <span className="status-dot" />
         </span>
       </footer>
