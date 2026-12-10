@@ -2,7 +2,7 @@ import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {requireSupabaseAuth} from '@/integrations/supabase/auth-middleware';
 import {anonymize} from './domain';
-import {VOICES} from './conversation-domain';
+import {VOICE_IDS} from './conversation-domain';
 const tokenSchema=z.object({token:z.string().uuid()});
 export const startConversation=createServerFn({method:'POST'}).inputValidator((v:unknown)=>z.object({language:z.enum(['pt-BR','en-US'])}).parse(v)).handler(async({data})=>{
  const {supabaseAdmin:db}=await import('@/integrations/supabase/client.server'); const {hashToken}=await import('./conversation.server');
@@ -30,7 +30,7 @@ export const messageAudio=createServerFn({method:'POST'}).inputValidator((v:unkn
  return {audio:await neuralAudio(message.body,session.language==='en-US'?'en-US':'pt-BR',{...settings,speed:Number(settings.speed)})};
 });
 export const recordAudioStart=createServerFn({method:'POST'}).inputValidator((v:unknown)=>tokenSchema.extend({messageId:z.string().uuid(),latencyMs:z.number().int().min(0).max(120000)}).parse(v)).handler(async({data})=>{const {visitorSession}=await import('./conversation.server');const {db,session}=await visitorSession(data.token);const {error}=await db.from('conversation_messages').update({audio_latency_ms:data.latencyMs}).eq('id',data.messageId).eq('conversation_id',session.id).eq('speaker','avatar').is('audio_latency_ms',null);if(error)throw new Error('Não foi possível registrar o tempo.');return {ok:true};});
-const settingsSchema=z.object({voice_pt:z.enum([VOICES[0].id,VOICES[1].id]),voice_en:z.enum([VOICES[0].id,VOICES[1].id]),speed:z.number().min(0.7).max(1.2),tone:z.enum(['natural','warm'])});
+const settingsSchema=z.object({voice_pt:z.enum(VOICE_IDS),voice_en:z.enum(VOICE_IDS),speed:z.number().min(0.7).max(1.2),tone:z.enum(['natural','warm'])});
 export const avatarSettings=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {staffRole}=await import('./conversation.server');if(await staffRole(context.supabase,context.userId)!=='admin')throw new Error('Acesso negado.');const {data,error}=await context.supabase.from('avatar_settings').select('*').eq('id',1).single();if(error)throw new Error('Não foi possível carregar a voz.');return data;});
 export const saveAvatarSettings=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>settingsSchema.parse(v)).handler(async({data,context})=>{const {staffRole}=await import('./conversation.server');if(await staffRole(context.supabase,context.userId)!=='admin')throw new Error('Acesso negado.');const {error}=await context.supabase.from('avatar_settings').update({...data,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw new Error('Não foi possível salvar a voz.');return {ok:true};});
 export const testVoice=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>settingsSchema.extend({language:z.enum(['pt-BR','en-US'])}).parse(v)).handler(async({data,context})=>{const {staffRole,neuralAudio}=await import('./conversation.server');if(await staffRole(context.supabase,context.userId)!=='admin')throw new Error('Acesso negado.');return {audio:await neuralAudio(data.language==='pt-BR'?'Olá, eu sou o Otto, recepcionista virtual da T-Systems. Como posso ajudar você?':'Hello, I am Otto, T-Systems virtual receptionist. How can I help you?',data.language,data)};});
