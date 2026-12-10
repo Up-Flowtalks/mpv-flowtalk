@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, AudioLines } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "./ThemeToggle";
 export function BrandHeader({ admin = false }: { admin?: boolean }) {
   return (
     <header className="brand-header">
@@ -21,6 +22,7 @@ export function BrandHeader({ admin = false }: { admin?: boolean }) {
             </Link>
           </Button>
         )}
+        <ThemeToggle />
         <div className="ts-brand">
           <span className="t-logo">
             T<span>· · ·</span>

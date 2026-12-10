@@ -116,40 +116,49 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+/*
+ * Modo escuro: grafite neutro com o magenta T-Systems (#E20074) como destaque.
+ * O primário fica um pouco mais claro que no modo claro para manter contraste
+ * com o fundo escuro, sem perder a identidade da marca.
+ */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.17 0.006 285);
+  --foreground: oklch(0.96 0.003 285);
+  --card: oklch(0.21 0.007 285);
+  --card-foreground: oklch(0.96 0.003 285);
+  --popover: oklch(0.21 0.007 285);
+  --popover-foreground: oklch(0.96 0.003 285);
+  --primary: oklch(0.65 0.24 355.4);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.25 0.007 285);
+  --secondary-foreground: oklch(0.96 0.003 285);
+  --muted: oklch(0.22 0.006 285);
+  --muted-foreground: oklch(0.72 0.01 285);
+  --accent: oklch(0.29 0.04 355);
+  --accent-foreground: oklch(0.96 0.003 285);
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--primary);
+  --success: oklch(0.78 0.14 158);
+  --success-soft: oklch(0.3 0.05 158);
+  --primary-soft: oklch(0.3 0.07 355);
+  --shadow-soft: 0 12px 40px oklch(0 0 0 / 0.35);
+  --chart-1: oklch(0.65 0.24 355.4);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar: oklch(0.2 0.006 285);
+  --sidebar-foreground: oklch(0.96 0.003 285);
+  --sidebar-primary: oklch(0.65 0.24 355.4);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.27 0.007 285);
+  --sidebar-accent-foreground: oklch(0.96 0.003 285);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --sidebar-ring: var(--primary);
 }
 
 @layer base {
@@ -957,3 +966,15 @@ select {background:var(--background);color:var(--foreground);border:1px solid va
 .otto-avatar svg {width:100%;height:100%;display:block}
 .avatar-stage.speaking .otto-avatar {animation:avatar-nod 4s ease-in-out infinite;transform-origin:50% 80%}
 @media(prefers-reduced-motion:reduce){.avatar-stage.speaking .otto-avatar{animation:none}}
+
+/* Modo escuro: palco do Otto em ameixa profundo com brilho magenta atrás dele,
+   para o polo #E20074 e o rosto continuarem destacados sem um "buraco" rosa claro. */
+.dark .avatar-stage {background:radial-gradient(circle at 50% 42%,#6A2150 0%,#3A1430 52%,#1E0E1A 100%)}
+.dark .avatar-blink {background:#1E1E1E}
+/* Transição suave ao trocar de tema (desligada para quem prefere menos movimento). */
+body,.brand-header,.admin-sidebar,.metric,.conversation,.avatar-stage {transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.theme-toggle {color:var(--muted-foreground)}
+.theme-toggle:hover {color:var(--primary)}
+@media(max-width:760px){.header-right{gap:10px}}
+.dark .admin-page {background:var(--background)}
+.dark .admin-sidebar,.dark .metric {background:var(--card)}
