@@ -14,7 +14,8 @@ export const askQuestion = createServerFn({ method: "POST" })
   const {data:knowledge,error}=await db.from('knowledge').select('*').order('updated_at',{ascending:false}).limit(1000);if(error)throw new Error('Não foi possível consultar a base.');
   const match=findAnswer(lookup,knowledge??[]);const answer=match?(language==='en-US'?await translate(match.answer,'en-US'):match.answer):(language==='en-US'?UNKNOWN_EN:UNKNOWN_ANSWER);
   await db.from('conversations').update({language}).eq('id',session.id);
-  const {data:id,error:saveError}=await db.rpc('record_conversation_question',{_session:session.id,_question:question,_answer:answer,_knowledge:match?.id??null,_ms:Date.now()-start});if(saveError||!id)throw new Error('Não foi possível registrar o atendimento.');
+  const {data:id,error:saveError}=await db.rpc('record_conversation_question',{_session:session.id,_question:question,_answer:answer,// SQL accepts NULL for unknown questions; generated RPC types mark it non-null.
+  _knowledge:match?.id??(null as unknown as string),_ms:Date.now()-start});if(saveError||!id)throw new Error('Não foi possível registrar o atendimento.');
   const {data:message}=await db.from('conversation_messages').select('id').eq('interaction_id',id).eq('speaker','avatar').maybeSingle();
   return {id,question,answer:message?answer:'',answered:!!match&&!!message,source:match?.source_url??null,messageId:message?.id??null,language,human:!message};
  });

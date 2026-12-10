@@ -25,9 +25,8 @@ import { Input } from "@/components/ui/input";
 import { BrandHeader } from "@/modules/flowtalk/Brand";
 import {useKioskSession} from "@/modules/flowtalk/useKioskSession";
 import { recognitionConstructor, type VoiceRecognition } from "@/modules/flowtalk/Speech";
-import { OttoAvatar } from "@/modules/flowtalk/OttoAvatar";
 
-const avatar = { url: "/avatar/otto.png" };
+import { OttoAvatar } from "@/modules/flowtalk/OttoAvatar";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -35,12 +34,11 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Converse com a recepcionista virtual da T-Systems e conheça nossos serviços, atuação e carreiras.",
+          "Converse com o Otto, recepcionista virtual da T-Systems, e conheça nossos serviços, atuação e carreiras.",
       },
       { property: "og:title", content: "FlowTalk | Recepção virtual T-Systems" },
       { property: "og:description", content: "Uma conversa conecta você à T-Systems." },
       { property: "og:type", content: "website" },
-      {property:"og:image",content:avatar.url},{name:"twitter:image",content:avatar.url},
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -100,7 +98,7 @@ function Index() {
     }
   };
   const labels: Record<typeof state, string> = {
-    idle: t("Pronta para conversar","Ready to talk"),
+    idle: t("Pronto para conversar","Ready to talk"),
     listening: t("Estou ouvindo você","I’m listening"),
     thinking: t("Consultando a base","Checking our knowledge"),
     speaking: t("Respondendo para você","Speaking to you"),
@@ -152,10 +150,10 @@ function Index() {
           <div className="welcome-copy">
             <div className="eyebrow">{t('CONEXÕES QUE TRANSFORMAM','CONNECTIONS THAT TRANSFORM')}</div>
             <h1>
-              {t('Olá, eu sou a','Hello, I am')}<br />
-              <span>FlowTalk.</span>
+              {t('Olá, eu sou o','Hello, I am')}<br />
+              <span>Otto.</span>
             </h1>
-            <p>{t('Sua conexão com a T-Systems começa com uma conversa.','Your connection with T-Systems starts with a conversation.')}</p>
+            <p>{t('Otto, recepcionista virtual da T-Systems. Sua conexão com a T-Systems começa com uma conversa.','Otto, T-Systems virtual receptionist. Your connection with T-Systems starts with a conversation.')}</p>
             <div className="welcome-divider" />
             <div className="welcome-note">
               <ShieldCheck size={20} className="shrink-0" />
@@ -233,15 +231,15 @@ function Index() {
           >
             <Mic />
             {state === "listening"
-              ? t(t(t(t(t(t(t(t(t(t("Estou ouvindo…","I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…"),"I’m listening…")
+              ? t("Estou ouvindo…","I’m listening…")
               : state === "thinking"
-                ? t(t(t(t(t(t(t(t(t(t("Um instante…","One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…"),"One moment…")
+                ? t("Um instante…","One moment…")
                 : t("Toque para falar","Tap to speak")}
           </Button>
           <div className="mic-caption">
             {state === "listening"
-              ? t(t(t(t(t(t(t(t(t(t("Pode falar. Estou ouvindo você.","Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening."),"Go ahead. I’m listening.")
-              : t(t(t(t(t(t(t(t(t(t("Vamos conversar? Estou pronta para ouvir.","Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen."),"Let’s talk. I’m ready to listen.")}
+              ? t("Pode falar. Estou ouvindo você.","Go ahead. I’m listening.")
+              : t("Vamos conversar? Estou pronto para ouvir.","Let’s talk. I’m ready to listen.")}
           </div>
           <Button
             variant="ghost"
@@ -250,14 +248,14 @@ function Index() {
             onClick={() => setTyped(!typed)}
           >
             {typed ? <X /> : <Keyboard />}
-            {typed ? t(t(t(t(t(t(t(t(t(t("Fechar teclado","Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard"),"Close keyboard") : t(t(t(t(t(t(t(t(t(t("Prefiro digitar","Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead"),"Type instead")}
+            {typed ? t("Fechar teclado","Close keyboard") : t("Prefiro digitar","Type instead")}
           </Button>
           {typed && (
             <form
               className="typed-form"
               onSubmit={(e) => {
                 e.preventDefault();
-                void submit(question);setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');setQuestion('');
+                void submit(question);setQuestion('');
               }}
             >
               <Input
@@ -311,7 +309,7 @@ function Index() {
           <strong className="font-medium text-foreground">Powered by T-Systems.</strong>
         </span>
         <span>
-          {en?'English (US)':'Português (BR)'}
+          {en ? 'English (US)' : 'Português (BR)'}
           <span className="status-dot" />
         </span>
       </footer>

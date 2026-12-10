@@ -6,3 +6,4 @@
 - [ ] Interromper fala, retorno após 60s e legendas
 - [ ] Atendimento e interface em português/inglês com tradução
 - [ ] Testes e validação dos fluxos reais
+- [x] Cadastro de atendente: corrigir 'Destino inválido' e página de aceite do convite

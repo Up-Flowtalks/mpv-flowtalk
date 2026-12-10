@@ -951,7 +951,8 @@ select {background:var(--background);color:var(--foreground);border:1px solid va
 @media(max-width:800px){.conversation-workspace{grid-template-columns:1fr}.session-list{max-height:300px}.session-chat{height:340px}.kiosk-controls{flex-wrap:wrap}.metric-value{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.avatar-blink,.avatar-stage.speaking img{animation:none}}
 
-/* Otto: avatar 2D vetorial com lip sync */
+/* Otto: avatar 2D vetorial com lip sync, fundo rosa-claro do próprio desenho */
+.avatar-stage {background:radial-gradient(circle at 50% 45%,#FFE3F1 0%,#F6C2DC 100%)}
 .otto-avatar {width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .otto-avatar svg {width:100%;height:100%;display:block}
 .avatar-stage.speaking .otto-avatar {animation:avatar-nod 4s ease-in-out infinite;transform-origin:50% 80%}
