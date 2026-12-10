@@ -1,0 +1,4 @@
+CREATE FUNCTION public.flowtalk_authorize_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.email_confirmed_at IS NOT NULL AND lower(NEW.email)='rossbachgabriel@gmail.com' THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT DO NOTHING; END IF; RETURN NEW; END $$;
+CREATE TRIGGER flowtalk_admin_insert AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.flowtalk_authorize_admin();
+CREATE TRIGGER flowtalk_admin_confirm AFTER UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.flowtalk_authorize_admin();
+INSERT INTO public.user_roles(user_id,role) SELECT id,'admin'::public.app_role FROM auth.users WHERE lower(email)='rossbachgabriel@gmail.com' AND email_confirmed_at IS NOT NULL ON CONFLICT DO NOTHING;

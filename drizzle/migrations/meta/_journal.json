@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796777927612,
+      "tag": "0000_flowtalk_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796778270649,
+      "tag": "0001_authorize_flowtalk_administrator",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796874498144,
+      "tag": "0002_conversation_handoff_and_staff",
+      "breakpoints": true
+    }
+  ]
+}
